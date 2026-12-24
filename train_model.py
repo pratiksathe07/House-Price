@@ -19,8 +19,8 @@ model.fit(X_train, y_train)
 
 # Evaluate on test data
 y_pred = model.predict(X_test)
-print(f"R² Score: {r2_score(y_test, y_pred):.4f}")
-print(f"MAE: ₹{mean_absolute_error(y_test, y_pred):,.2f}")
+print(f"R2 Score: {r2_score(y_test, y_pred):.4f}")
+print(f"MAE: INR {mean_absolute_error(y_test, y_pred):,.2f}")
 
 # Save the trained model
 joblib.dump(model, "mumbai_house_price_model.pkl")
