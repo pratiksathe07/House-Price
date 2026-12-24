@@ -6,6 +6,12 @@ A machine learning project that estimates property prices in Mumbai using a Mult
 - A FastAPI REST API with automatic interactive documentation
 - A training script for rebuilding the model from CSV data
 
+## Live Demo
+
+The deployed application is available at:
+
+**<https://house-price-prediction-iesg.onrender.com/>**
+
 > **Note:** The training and test data are synthetic. Predictions are for demonstration purposes and should not be treated as real-world property valuations.
 
 ## Features
