@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mumbai House Price Predictor</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f3f4f6;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #111827; }
+    p.subtitle { margin: 0 0 20px; font-size: 14px; color: #6b7280; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input:focus { outline: none; border-color: #2563eb; }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      text-align: center;
+    }
+    .result .cr { font-size: 26px; font-weight: 700; color: #1e40af; }
+    .result .inr { font-size: 14px; color: #374151; margin-top: 4px; }
+    .error {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 14px;
+    }
+    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Mumbai House Price Predictor</h1>
+    <p class="subtitle">Enter house details below to estimate the price.</p>
+
+    <form method="POST">
+      <div class="grid">
+        <div>
+          <label for="square_feet">Area (sq ft)</label>
+          <input type="number" id="square_feet" name="square_feet" min="1" value="2000" required />
+        </div>
+        <div>
+          <label for="no_of_rooms">No. of Rooms</label>
+          <input type="number" id="no_of_rooms" name="no_of_rooms" min="1" value="3" required />
+        </div>
+        <div>
+          <label for="no_of_floors">No. of Floors</label>
+          <input type="number" id="no_of_floors" name="no_of_floors" min="0" value="2" required />
+        </div>
+        <div>
+          <label for="age">House Age (years)</label>
+          <input type="number" id="age" name="age" min="0" value="5" required />
+        </div>
+        <div>
+          <label for="distance_from_airport">Airport Distance (km)</label>
+          <input type="number" id="distance_from_airport" name="distance_from_airport" min="0" value="12" required />
+        </div>
+        <div>
+          <label for="distance_from_railwaystation">Railway Distance (km)</label>
+          <input type="number" id="distance_from_railwaystation" name="distance_from_railwaystation" min="0" value="4" required />
+        </div>
+        <div>
+          <label for="distance_from_nearest_NH">Nearest NH (km)</label>
+          <input type="number" id="distance_from_nearest_NH" name="distance_from_nearest_NH" min="0" value="2" required />
+        </div>
+        <div>
+          <label for="parking_slots_area">Parking Area (sq ft)</label>
+          <input type="number" id="parking_slots_area" name="parking_slots_area" min="0" value="300" required />
+        </div>
+      </div>
+
+      <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+        <div class="cr">{{ prediction_cr }}</div>
+        <div class="inr">Estimated Price: {{ prediction }}</div>
+      </div>
+    {% endif %}
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
